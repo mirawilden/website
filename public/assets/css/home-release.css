@@ -26,9 +26,12 @@
 }
 
 .home-release-cover{
+  display:block;
   width:92px;
+  height:auto;
+  max-width:100%;
   aspect-ratio:5/8;
-  object-fit:cover;
+  object-fit:contain;
   box-shadow:0 10px 24px rgba(47,37,29,.2);
 }
 
@@ -44,6 +47,7 @@
 
 .home-release-title{
   display:block;
+  overflow-wrap:break-word;
   margin:0 0 9px;
   color:var(--ink);
   font:600 1.16rem/1.16 Georgia,"Times New Roman",serif;
