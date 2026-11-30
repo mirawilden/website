@@ -1958,3 +1958,29 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   .standalone-feature-copy h3{font-size:1.4rem}
   .standalone-feature-copy p:not(.eyebrow){font-size:.92rem}
 }
+
+/* Bücherübersicht: Einzelroman-Cover so kompakt wie ein Cover in der Fünfer-Serienreihe.
+   Begrenzt nur die beiden Einzelroman-Kacheln; Startseite und Serien bleiben unverändert. */
+.library-editorial .home-world.home-world-single .home-world-covers{
+  width:100%;
+  justify-content:center;
+}
+.library-editorial .home-world.home-world-single .home-world-covers > a{
+  flex:0 0 clamp(88px,18%,112px);
+  width:clamp(88px,18%,112px);
+  max-width:112px;
+  min-width:0;
+}
+.library-editorial .home-world.home-world-single .home-world-covers img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:5/8;
+  object-fit:contain;
+}
+@media (max-width:560px){
+  .library-editorial .home-world.home-world-single .home-world-covers > a{
+    flex-basis:105px;
+    width:105px;
+  }
+}
