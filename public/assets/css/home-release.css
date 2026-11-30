@@ -90,10 +90,10 @@
     max-width:none;
   }
   .home-release-card{
-    left:18px;
-    right:18px;
+    left:auto;
+    right:-12px;
     bottom:18px;
-    width:auto;
+    width:min(340px,88%);
     grid-template-columns:82px minmax(0,1fr);
   }
   .home-release-cover{width:82px}
@@ -101,9 +101,10 @@
 
 @media(max-width:480px){
   .home-release-card{
-    left:12px;
-    right:12px;
+    left:auto;
+    right:-8px;
     bottom:12px;
+    width:min(290px,86%);
     grid-template-columns:68px minmax(0,1fr);
     gap:12px;
     padding:11px 12px 11px 11px;
