@@ -247,6 +247,15 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   --book-reader-c:#e8e5d6;
   --book-news-bg:#f3eef2;
 }
+.book-theme-kb5{
+  --book-band-a:#6689a6;
+  --book-band-b:#8aa7b8;
+  --book-band-c:#53677c;
+  --book-reader-a:#e2ecf2;
+  --book-reader-b:#e8eff2;
+  --book-reader-c:#e2e7ee;
+  --book-news-bg:#edf2f6;
+}
 .book-theme-kid1{
   --book-band-a:#789cac;
   --book-band-b:#6e8d85;
@@ -1749,13 +1758,13 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   object-fit:contain;
 }
 
-/* Katzenbuckel: vier Bände gleichmäßig darstellen, auf kleinen Displays scrollbar */
-@media (min-width:851px){.series-theme-katzenbuckel .series-mini-grid{grid-template-columns:repeat(4,minmax(0,190px));gap:36px 34px}}
-@media (min-width:561px) and (max-width:850px){.series-theme-katzenbuckel .series-mini-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 15px}}
+/* Katzenbuckel: fünf Bände wie in der Kinderreihe, mobil wischbar */
+@media (min-width:851px){.series-theme-katzenbuckel .series-mini-grid{grid-template-columns:repeat(5,minmax(0,178px));gap:28px}}
+@media (min-width:561px) and (max-width:850px){.series-theme-katzenbuckel .series-mini-grid{grid-template-columns:repeat(3,minmax(0,180px));gap:28px 22px}}
 
 /* Katzenbuckel: gleiche kompakte Coverdarstellung wie bei den anderen Buchwelten. 
-   Vier Cover bleiben nebeneinander und umbrechen auch auf kleinen Displays nicht. */
-.home-world-covers.home-world-covers-four{
+   Fünf Cover bleiben nebeneinander und umbrechen auch auf kleinen Displays nicht. */
+.home-world-covers.home-world-covers-five{
   display:flex;
   flex-wrap:nowrap;
   align-items:center;
@@ -1767,7 +1776,7 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   overflow:visible;
   padding:0;
 }
-.home-world-covers.home-world-covers-four a{
+.home-world-covers.home-world-covers-five a{
   display:block;
   flex:1 1 0;
   width:auto;
@@ -1775,11 +1784,11 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   max-width:185px;
   transform:none;
 }
-.home-world-covers.home-world-covers-four a:nth-child(2),
-.home-world-covers.home-world-covers-four a:nth-child(4){
+.home-world-covers.home-world-covers-five a:nth-child(2),
+.home-world-covers.home-world-covers-five a:nth-child(4){
   transform:translateY(-14px);
 }
-.home-world-covers.home-world-covers-four img{
+.home-world-covers.home-world-covers-five img{
   display:block;
   width:100%;
   height:auto;
@@ -1787,9 +1796,9 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
   object-fit:contain;
 }
 @media(max-width:560px){
-  .home-world-covers.home-world-covers-four{gap:8px}
-  .home-world-covers.home-world-covers-four a:nth-child(2),
-  .home-world-covers.home-world-covers-four a:nth-child(4){transform:translateY(-8px)}
+  .home-world-covers.home-world-covers-five{gap:8px}
+  .home-world-covers.home-world-covers-five a:nth-child(2),
+  .home-world-covers.home-world-covers-five a:nth-child(4){transform:translateY(-8px)}
 }
 
 /* Nur auf Smartphones: dezenter Hinweis auf das seitlich wischbare Cover-Karussell. */
@@ -1808,14 +1817,14 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
 @media (min-width:851px){
   .series-theme-katzenbuckel .series-mini-grid{
     display:grid;
-    grid-template-columns:repeat(4,minmax(0,190px));
+    grid-template-columns:repeat(5,minmax(0,178px));
     justify-content:center;
   }
 }
 @media (min-width:561px) and (max-width:850px){
   .series-theme-katzenbuckel .series-mini-grid{
     display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-columns:repeat(3,minmax(0,180px));
     justify-content:center;
   }
 }
@@ -1876,5 +1885,26 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
 @media(max-width:560px){
   .series-theme-kinder .series-mini-book:nth-child(even) .series-mini-cover{
     transform:translateY(-8px);
+  }
+}
+
+/* Fünf kompakte Buchcover in den Welten-Übersichten: auf schmalen
+   Bildschirmen wie die Kinderreihe in einer einzigen Wischzeile. */
+@media(max-width:560px){
+  .home-world-covers.home-world-covers-five{
+    justify-content:flex-start;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:6px;
+    padding:16px 6px 18px;
+    gap:10px;
+  }
+  .home-world-covers.home-world-covers-five a{
+    flex:0 0 min(29vw,112px);
+    min-width:0;
+    max-width:none;
+    scroll-snap-align:start;
   }
 }
