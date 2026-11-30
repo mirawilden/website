@@ -1922,3 +1922,39 @@ p{margin:.2em 0 1.15em}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto
     min-width:0;
   }
 }
+
+/* Einzelroman-Empfehlung auf der Startseite – Cover und Text statt einer breiten Schaltfläche. */
+.standalone-feature{
+  display:grid;
+  grid-template-columns:minmax(115px,172px) minmax(0,1fr);
+  gap:26px;
+  max-width:760px;
+  margin:32px auto 30px;
+  align-items:center;
+  text-align:left;
+}
+.standalone-feature-cover{display:block;min-width:0}
+.standalone-feature-cover img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  aspect-ratio:1100/1751;
+  box-shadow:0 12px 28px rgba(31,35,38,.22);
+}
+.standalone-feature-copy{min-width:0}
+.standalone-feature-copy h3{
+  font:600 clamp(1.45rem,2.7vw,2rem)/1.16 Georgia,"Times New Roman",serif;
+  margin:2px 0 10px;
+}
+.standalone-feature-copy h3 a{color:var(--ink);text-decoration:none}
+.standalone-feature-copy p:not(.eyebrow){line-height:1.55;margin:0 0 14px}
+@media(max-width:560px){
+  .standalone-feature{
+    grid-template-columns:minmax(95px,115px) minmax(0,1fr);
+    gap:16px;
+    margin:24px auto;
+  }
+  .standalone-feature-copy h3{font-size:1.4rem}
+  .standalone-feature-copy p:not(.eyebrow){font-size:.92rem}
+}
